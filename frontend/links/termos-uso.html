@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso – Solicite Rápido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        @media (min-width: 768px) {
+            html {
+                scroll-padding-top: 80px;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 20px;
+        }
+
+        .header-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #2563eb;
+        }
+
+        .header-contact-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .header-contact-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-nav {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header-contact-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            body {
+                padding-top: 140px;
+            }
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                padding: 0 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+                padding: 0 30px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 960px;
+                padding: 0 40px;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 35px 25px;
+            margin-bottom: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .section h2 {
+            color: #1a1a1a;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        @media (min-width: 768px) {
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+
+        .section-content {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 13px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1024px) {
+            footer {
+                max-width: 960px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            footer {
+                max-width: 1200px;
+            }
+        }
+
+        .footer-domain {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Fixo -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="header-logo">Solicite Rápido</a>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="politica-privacidade.html">Política de Privacidade</a>
+                <a href="termos-uso.html">Termos de Uso</a>
+                <a href="como-funciona.html">Como funciona</a>
+                <a href="contato.html" class="header-contact-btn">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Termos de Uso</h2>
+            <div class="section-content">
+                <p>Ao utilizar esta página, você concorda com os seguintes termos e condições de uso.</p>
+                <p>Esta página tem como função organizar e centralizar links de acesso a outros serviços e recursos. O usuário é responsável pelo uso adequado dos links disponíveis e pelas informações que fornece ao acessar os serviços externos.</p>
+                <p>Embora nos esforcemos para manter os links atualizados e funcionais, não garantimos o funcionamento contínuo ou permanente de todos os links disponíveis. Os links podem ser alterados, removidos ou atualizados a qualquer momento, e não nos responsabilizamos por indisponibilidades temporárias ou permanentes dos serviços externos.</p>
+                <p>Esta página não oferece serviços oficiais governamentais ou promessas de emissão de documentos. Nosso foco é exclusivamente na organização de links e no suporte à solicitação do usuário, facilitando o acesso aos recursos necessários.</p>
+                <p>É expressamente proibido o uso indevido ou fraudulento desta página, incluindo tentativas de acesso não autorizado, manipulação de links ou qualquer atividade que possa comprometer a segurança ou funcionalidade do serviço.</p>
+                <p>O conteúdo desta página, incluindo textos, links e informações, pode ser modificado, atualizado ou removido a qualquer momento, sem aviso prévio. Recomendamos que você verifique periodicamente os termos de uso e o conteúdo disponível.</p>
+                <p>Ao utilizar esta página, você reconhece que leu, compreendeu e concorda com estes termos. Se não concordar com algum aspecto destes termos, recomendamos que não utilize esta página.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-domain">links.soliciterapido.com.br</div>
+        <div class="footer-note">Página apenas para organização e redirecionamento de links. Não há atendimento por aqui.</div>
+    </footer>
+</body>
+</html>
+

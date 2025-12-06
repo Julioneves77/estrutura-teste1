@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Certidão - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 20px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a90e2;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .header-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #4a90e2;
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-nav {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            body {
+                padding-top: 120px;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-intro {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .hero-section {
+                padding: 40px 25px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #4a90e2;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 1024px) {
+            .certificates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .certificate-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 25px 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .certificate-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6ba3e3 0%, #4a90e2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .certificate-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .certificate-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a90e2;
+            margin-bottom: 15px;
+            white-space: nowrap;
+        }
+
+        .certificate-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6ba3e3 0%, #4a90e2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+            margin-top: auto;
+        }
+
+        .certificate-button:hover {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            letter-spacing: -0.3px;
+        }
+
+        .how-it-works-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: #4a90e2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex: 1;
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #4a90e2;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 40px;
+            }
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            background: #f8fafc;
+            border: none;
+            text-align: left;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            color: #4a90e2;
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 20px;
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 18px 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 14px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-domain {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .footer-note {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .footer-security {
+            font-size: 13px;
+            color: #4a90e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="header-logo">Portal Certidão</a>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="politica-privacidade.html">Política de Privacidade</a>
+                <a href="termos-uso.html">Termos de Uso</a>
+                <a href="como-funciona.html">Como funciona</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <p class="hero-intro">Organize e solicite suas certidões em um só lugar.</p>
+            <h1 class="hero-title">Portal Certidão</h1>
+            <p class="hero-subtitle">Certidões direto no seu e-mail e WhatsApp.</p>
+        </div>
+
+        <!-- Grade de Certidões -->
+        <div class="certificates-grid">
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão Criminal Federal</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão Eleitoral</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão de Antecedentes Criminais da Polícia Federal</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão Criminal Estadual</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão Cível Federal</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão Cível Estadual</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão CND</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">📄</div>
+                <div class="certificate-name">Certidão CPF Regular</div>
+                <div class="certificate-price">Taxa de serviço: R$ 39,97</div>
+                <a href="#" class="certificate-button">Emitir certidão</a>
+            </div>
+        </div>
+
+        <!-- Seção Como Funciona -->
+        <div class="section">
+            <h2 class="section-title">Como funciona</h2>
+            <div class="how-it-works-steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Você escolhe a certidão desejada entre as opções disponíveis na grade acima.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Clica em "Emitir certidão" para ser direcionado à página de atendimento e processamento do serviço.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Preenche os dados necessários na página de destino e acompanha o processamento da sua solicitação de serviço.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Números do Portal -->
+        <div class="section" id="stats-section">
+            <h2 class="section-title">Números do portal</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat1">0</div>
+                    <div class="stat-label">Certidões solicitadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat2">0</div>
+                    <div class="stat-label">Certidões processadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat3">0</div>
+                    <div class="stat-label">Certidões atendidas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção FAQ -->
+        <div class="section">
+            <h2 class="section-title">Perguntas frequentes (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">O que é o Portal Certidão?</button>
+                    <div class="faq-answer">O Portal Certidão é uma plataforma que centraliza e organiza diferentes tipos de certidões em um único lugar, facilitando o acesso e a solicitação de serviços relacionados a certidões de forma prática e organizada.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">Quais tipos de certidões posso solicitar?</button>
+                    <div class="faq-answer">Você pode solicitar diversos tipos de certidões, incluindo Certidão Criminal Federal, Certidão Eleitoral, Certidão de Antecedentes Criminais da Polícia Federal, Certidão Criminal Estadual, Certidão Cível Federal, Certidão Cível Estadual, Certidão CND e Certidão CPF Regular. Todas as opções estão disponíveis na grade principal da página.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">Como funciona a taxa de serviço?</button>
+                    <div class="faq-answer">Cada certidão possui uma taxa de serviço de R$ 39,97 por certidão, que é informada no card da certidão. A taxa é aplicada quando você realiza a solicitação do serviço e cobre os custos de processamento e atendimento da sua solicitação de certidão.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">Quanto tempo leva em média para processar uma certidão?</button>
+                    <div class="faq-answer">O tempo de processamento varia conforme o tipo de certidão solicitada. Em média, o processamento pode levar de alguns dias úteis a algumas semanas, dependendo da complexidade e do tipo de certidão. Após preencher os dados na página de atendimento, você receberá informações sobre o prazo estimado. O retorno é enviado por e-mail e/ou WhatsApp.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">O que faço se tiver dúvida sobre minha solicitação?</button>
+                    <div class="faq-answer">Se você tiver dúvidas sobre sua solicitação, pode entrar em contato através da página de contato do portal ou utilizar os canais de suporte disponíveis. Nossa equipe está disponível para ajudar e esclarecer qualquer questão relacionada ao processamento da sua certidão.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">Os dados do cliente são tratados com segurança?</button>
+                    <div class="faq-answer">Sim, tratamos todos os dados dos clientes com máxima segurança. Utilizamos medidas de proteção adequadas para garantir que suas informações pessoais sejam mantidas em segurança. Os dados são utilizados exclusivamente para processamento das solicitações e atendimento ao cliente. Para mais informações, consulte nossa Política de Privacidade.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-domain">portalcertidao.org</div>
+        <div class="footer-note">Portal para organização e solicitação de serviços de certidões.</div>
+        <div class="footer-security">
+            <span>🔒</span>
+            <span>Site seguro, com conexão protegida (HTTPS).</span>
+        </div>
+    </footer>
+
+    <script>
+        // Animação dos contadores com IntersectionObserver
+        function animateCounter(elementId, targetValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const increment = targetValue / (duration / 16); // 60fps
+            let currentValue = startValue;
+            let hasAnimated = false;
+
+            const formatNumber = (num) => {
+                return Math.floor(num).toLocaleString('pt-BR');
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasAnimated) {
+                        hasAnimated = true;
+                        const timer = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= targetValue) {
+                                element.textContent = formatNumber(targetValue);
+                                clearInterval(timer);
+                            } else {
+                                element.textContent = formatNumber(currentValue);
+                            }
+                        }, 16);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if (element) {
+                observer.observe(element);
+            }
+        }
+
+        // Inicializar contadores quando a página carregar
+        window.addEventListener('load', () => {
+            animateCounter('stat1', 12840);
+            animateCounter('stat2', 12500);
+            animateCounter('stat3', 12340);
+        });
+
+        // Função para toggle do FAQ accordion
+        function toggleFaq(button) {
+            const faqItem = button.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const isActive = button.classList.contains('active');
+
+            // Fechar todas as outras FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.querySelector('.faq-question').classList.remove('active');
+                    item.querySelector('.faq-answer').classList.remove('active');
+                }
+            });
+
+            // Toggle da FAQ clicada
+            if (isActive) {
+                button.classList.remove('active');
+                answer.classList.remove('active');
+            } else {
+                button.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

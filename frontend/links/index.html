@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Links – Solicite Rápido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        @media (min-width: 768px) {
+            html {
+                scroll-padding-top: 80px;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 20px;
+        }
+
+        .header-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #2563eb;
+        }
+
+        .header-contact-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .header-contact-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 767px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-nav {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header-contact-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            body {
+                padding-top: 140px;
+            }
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                padding: 0 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+                padding: 0 30px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 960px;
+                padding: 0 40px;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 35px 25px;
+            margin-bottom: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 32px;
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 26px;
+            }
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .select-container {
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        select:hover {
+            border-color: #2563eb;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .link-section {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .link-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .link-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .link-button:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+
+        .link-button:active {
+            transform: translateY(0);
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 35px 30px;
+            }
+        }
+
+        .section h2 {
+            color: #1a1a1a;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        @media (min-width: 768px) {
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+
+        .how-it-works {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .how-it-works h2 {
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-number {
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .step-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .testimonials {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 15px;
+        }
+
+        .testimonial-location {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .testimonial-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .faq-item {
+            margin-bottom: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            background: #f8fafc;
+            border: none;
+            text-align: left;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            color: #2563eb;
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 18px 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 13px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1024px) {
+            footer {
+                max-width: 960px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            footer {
+                max-width: 1200px;
+            }
+        }
+
+        .footer-domain {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .form-submit-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+
+        .contact-email {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .contact-email a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-email a:hover {
+            text-decoration: underline;
+        }
+
+        .section-content {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Fixo -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="header-logo">Solicite Rápido</a>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="politica-privacidade.html">Política de Privacidade</a>
+                <a href="termos-uso.html">Termos de Uso</a>
+                <a href="como-funciona.html">Como funciona</a>
+                <a href="contato.html" class="header-contact-btn">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Card Principal -->
+            <div class="card">
+                <div class="logo">Solicite Rápido</div>
+                <p class="subtitle">Aqui você organiza e acessa os seus links de solicitação.</p>
+                <h1>Central de Links – Solicite Rápido</h1>
+                <p class="intro-text">Escolha abaixo o tipo de consulta e, em seguida, use o botão para acessar o link correspondente.</p>
+
+                <!-- Menu de Seleção -->
+                <div class="select-container">
+                    <select id="tipoConsulta" onchange="atualizarLink()">
+                        <option value="">Selecione o tipo de consulta</option>
+                        <option value="CRIMINAL_FEDERAL">Criminal Federal</option>
+                        <option value="CRIMINAL_ESTADUAL">Criminal Estadual</option>
+                        <option value="CIVEL_FEDERAL">Cível Federal</option>
+                        <option value="CIVEL_ESTADUAL">Cível Estadual</option>
+                        <option value="ANTECEDENTES_PF">Antecedentes Criminais (Polícia Federal)</option>
+                        <option value="CND">CND</option>
+                        <option value="CPF_REGULAR">CPF Regular</option>
+                    </select>
+                </div>
+
+                <!-- Bloco do Link -->
+                <div id="linkSection" class="link-section">
+                    <p class="link-label">Link selecionado:</p>
+                    <a id="linkButton" href="#" class="link-button">Acessar página do documento</a>
+                </div>
+            </div>
+
+            <!-- Seção Como Funciona -->
+            <div class="section how-it-works">
+                <h2>Como funciona</h2>
+                <div class="step">
+                    <div class="step-icon">➡️</div>
+                    <div class="step-content">
+                        <div class="step-number">1) Você escolhe o tipo de consulta no menu.</div>
+                        <div class="step-text">Selecione a opção desejada no menu acima.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">➡️</div>
+                    <div class="step-content">
+                        <div class="step-number">2) O sistema ativa o botão correspondente.</div>
+                        <div class="step-text">O botão de acesso aparece automaticamente.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">➡️</div>
+                    <div class="step-content">
+                        <div class="step-number">3) Você clica e é redirecionado para a página do documento.</div>
+                        <div class="step-text">Acesse diretamente a página onde sua solicitação será processada.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Depoimentos -->
+        <div class="section full-width-section">
+            <h2>Depoimentos</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-name">Marcos A.</div>
+                        <div class="testimonial-location">Rio de Janeiro/RJ</div>
+                    </div>
+                    <div class="testimonial-text">Muito prático ter todos os links organizados em um só lugar!</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-name">Renata S.</div>
+                        <div class="testimonial-location">São Paulo/SP</div>
+                    </div>
+                    <div class="testimonial-text">Facilitou muito minha vida, encontro tudo rapidamente.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-name">Carlos M.</div>
+                        <div class="testimonial-location">Belo Horizonte/MG</div>
+                    </div>
+                    <div class="testimonial-text">Interface simples e direta, exatamente o que eu precisava.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-name">Juliana P.</div>
+                        <div class="testimonial-location">Curitiba/PR</div>
+                    </div>
+                    <div class="testimonial-text">Economiza tempo na hora de fazer minhas solicitações.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-name">Roberto L.</div>
+                        <div class="testimonial-location">Porto Alegre/RS</div>
+                    </div>
+                    <div class="testimonial-text">Organização perfeita, recomendo para todos!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção FAQ -->
+        <div class="section full-width-section">
+            <h2>Perguntas frequentes (FAQ)</h2>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">O que é essa página de links?</button>
+                <div class="faq-answer">Esta é uma página centralizada que organiza e facilita o acesso aos links usados para diferentes tipos de solicitações. Você escolhe o tipo de consulta e acessa o link correspondente.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Os links podem mudar? Por que são centralizados aqui?</button>
+                <div class="faq-answer">Sim, os links podem ser atualizados. Eles são centralizados aqui para facilitar o acesso e manter tudo organizado em um único lugar, evitando que você precise procurar em vários lugares.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">O que fazer se o link não abrir?</button>
+                <div class="faq-answer">Se o link não abrir, tente copiar e colar o endereço diretamente no navegador ou tente novamente em alguns instantes. Se o problema persistir, verifique sua conexão com a internet.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Essa página faz atendimento?</button>
+                <div class="faq-answer">Não, esta página apenas organiza e redireciona para os links. O atendimento da solicitação acontece no site de destino após você clicar no botão.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Posso usar essa página em qualquer dispositivo?</button>
+                <div class="faq-answer">Sim, a página é totalmente responsiva e funciona perfeitamente em celulares, tablets e computadores. Você pode acessar de qualquer lugar.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Os links são seguros?</button>
+                <div class="faq-answer">Sim, todos os links são verificados e direcionam para páginas oficiais e seguras. Sempre verifique o endereço antes de inserir informações pessoais.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Preciso criar uma conta para usar?</button>
+                <div class="faq-answer">Não, esta página não requer cadastro ou login. Basta escolher o tipo de consulta e clicar no botão para ser redirecionado.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">Como posso sugerir melhorias ou reportar problemas?</button>
+                <div class="faq-answer">Se encontrar algum problema com os links ou tiver sugestões, entre em contato através dos canais oficiais. Esta página é atualizada regularmente para melhorar a experiência dos usuários.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-domain">links.soliciterapido.com.br</div>
+        <div class="footer-note">Página apenas para organização e redirecionamento de links. Não há atendimento por aqui.</div>
+    </footer>
+
+    <script>
+        // Mapeamento de opções para links
+        const linksMap = {
+            'CRIMINAL_FEDERAL': '#CRIMINAL_FEDERAL',
+            'CRIMINAL_ESTADUAL': '#CRIMINAL_ESTADUAL',
+            'CIVEL_FEDERAL': '#CIVEL_FEDERAL',
+            'CIVEL_ESTADUAL': '#CIVEL_ESTADUAL',
+            'ANTECEDENTES_PF': '#ANTECEDENTES_PF',
+            'CND': '#CND',
+            'CPF_REGULAR': '#CPF_REGULAR'
+        };
+
+        function atualizarLink() {
+            const select = document.getElementById('tipoConsulta');
+            const linkSection = document.getElementById('linkSection');
+            const linkButton = document.getElementById('linkButton');
+            
+            const valorSelecionado = select.value;
+            
+            if (valorSelecionado && linksMap[valorSelecionado]) {
+                linkButton.href = linksMap[valorSelecionado];
+                linkSection.classList.add('active');
+            } else {
+                linkSection.classList.remove('active');
+            }
+        }
+
+        // Função para toggle do FAQ accordion
+        function toggleFaq(button) {
+            const faqItem = button.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const isActive = button.classList.contains('active');
+
+            // Fechar todas as outras FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.querySelector('.faq-question').classList.remove('active');
+                    item.querySelector('.faq-answer').classList.remove('active');
+                }
+            });
+
+            // Toggle da FAQ clicada
+            if (isActive) {
+                button.classList.remove('active');
+                answer.classList.remove('active');
+            } else {
+                button.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

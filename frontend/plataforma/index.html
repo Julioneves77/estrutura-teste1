@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento Virtual - Plataforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1 class="header-logo">Atendimento Virtual</h1>
+                <div class="header-user">
+                    <span id="usuario-logado">Administrador (admin)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Layout de 2 colunas -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <button class="sidebar-btn active" onclick="mostrarSecao('sec-dashboard')">
+                        Dashboard
+                    </button>
+                    <button class="sidebar-btn" onclick="mostrarSecao('sec-tickets')">
+                        Tickets
+                    </button>
+                    <button class="sidebar-btn" onclick="mostrarSecao('sec-relatorios')">
+                        Relatórios
+                    </button>
+                    <button class="sidebar-btn" onclick="mostrarSecao('sec-estatisticas')">
+                        Estatísticas
+                    </button>
+                    <button class="sidebar-btn" onclick="mostrarSecao('sec-usuarios')">
+                        Usuários
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Conteúdo Principal -->
+            <main class="main-content">
+                <!-- Dashboard Section -->
+                <section id="sec-dashboard" class="section">
+                    <h2 class="section-title">Dashboard</h2>
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <div class="card-number" id="dashboard-total">0</div>
+                            <div class="card-label">Total de tickets</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-number" id="dashboard-em-operacao">0</div>
+                            <div class="card-label">Em operação</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-number" id="dashboard-concluidos">0</div>
+                            <div class="card-label">Concluídos</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-number" id="dashboard-prioridade">0</div>
+                            <div class="card-label">Com prioridade</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tickets Section -->
+                <section id="sec-tickets" class="section" style="display: none;">
+                    <h2 class="section-title">Tickets</h2>
+                    
+                    <!-- Abas de Tickets -->
+                    <div class="tickets-tabs">
+                        <button class="tab-btn active" onclick="renderizarTickets('GERAL')">Geral</button>
+                        <button class="tab-btn" onclick="renderizarTickets('EM_OPERACAO')">Em operação</button>
+                        <button class="tab-btn" onclick="renderizarTickets('CONCLUIDO')">Concluídos</button>
+                    </div>
+
+                    <!-- Tabela de Tickets -->
+                    <div class="table-container">
+                        <table id="tabela-tickets">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>CPF</th>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>Prioridade</th>
+                                    <th>Tipo</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tickets-tbody">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Relatórios Section -->
+                <section id="sec-relatorios" class="section" style="display: none;">
+                    <h2 class="section-title">Relatórios</h2>
+                    <div class="table-container">
+                        <table id="tabela-relatorios">
+                            <thead>
+                                <tr>
+                                    <th>Operador</th>
+                                    <th>Total Concluídos</th>
+                                    <th>Total Em Operação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorios-tbody">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Estatísticas Section -->
+                <section id="sec-estatisticas" class="section" style="display: none;">
+                    <h2 class="section-title">Estatísticas</h2>
+                    <div class="table-container">
+                        <table id="tabela-estatisticas">
+                            <thead>
+                                <tr>
+                                    <th>Tipo de Certidão</th>
+                                    <th>Quantidade de Tickets</th>
+                                </tr>
+                            </thead>
+                            <tbody id="estatisticas-tbody">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Usuários Section -->
+                <section id="sec-usuarios" class="section" style="display: none;">
+                    <h2 class="section-title">Usuários</h2>
+                    <div class="table-container">
+                        <table id="tabela-usuarios">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Perfil</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usuarios-tbody">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Ticket -->
+    <div id="modal-ticket" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-ticket-titulo">Detalhes do Ticket</h3>
+                <button class="modal-close" onclick="fecharModalTicket()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs do Modal -->
+                <div class="modal-tabs">
+                    <button class="modal-tab-btn active" onclick="mostrarAbaModal('dados')">Dados</button>
+                    <button class="modal-tab-btn" onclick="mostrarAbaModal('interacao')">Interação</button>
+                </div>
+
+                <!-- Aba Dados -->
+                <div id="modal-aba-dados" class="modal-aba active">
+                    <h4>Dados da Solicitação</h4>
+                    <div class="dados-grid" id="dados-solicitacao">
+                        <!-- Preenchido via JS -->
+                    </div>
+
+                    <h4 style="margin-top: 30px;">Dados do Ticket</h4>
+                    <div class="dados-grid" id="dados-ticket">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Aba Interação -->
+                <div id="modal-aba-interacao" class="modal-aba" style="display: none;">
+                    <div class="form-group">
+                        <label>Próximo status</label>
+                        <select id="select-proximo-status">
+                            <option value="">Selecione...</option>
+                            <option value="EM_OPERACAO">Em operação</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                            <option value="FINANCEIRO">Financeiro</option>
+                            <option value="PRECISA_INFO">Precisa de mais informações</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="checkbox-enviar-email"> Enviar e-mail ao cliente
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem ao cliente / histórico interno <span style="color: red;">*</span></label>
+                        <textarea id="textarea-mensagem" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Anexo (opcional)</label>
+                        <input type="file" id="input-anexo">
+                    </div>
+                    <button class="btn-primary" onclick="salvarAtualizacaoTicket()">Salvar atualização</button>
+
+                    <!-- Histórico -->
+                    <div class="historico-container" style="margin-top: 30px;">
+                        <h4>Histórico de Interações</h4>
+                        <div id="historico-lista">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
